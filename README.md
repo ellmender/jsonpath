@@ -1,6 +1,6 @@
-[![Build Status](https://travis-ci.org/dchester/jsonpath.png?branch=master)](https://travis-ci.org/dchester/jsonpath)
-
 # jsonpath
+
+This is an unofficial maintenance fork of [dchester/jsonpath](https://github.com/dchester/jsonpath).
 
 Query JavaScript objects with JSONPath expressions.  Robust / safe JSONPath engine for Node.js.
 
@@ -15,7 +15,7 @@ var cities = [
   { name: "Rome",   "population": 2870528 }
 ];
 
-var jp = require('jsonpath');
+var jp = require('@ellmender/jsonpath');
 var names = jp.query(cities, '$..name');
 
 // [ "London", "Berlin", "Madrid", "Rome" ]
@@ -25,7 +25,7 @@ var names = jp.query(cities, '$..name');
 
 Install from npm:
 ```bash
-$ npm install jsonpath
+$ npm install @ellmender/jsonpath
 ```
 
 ## JSONPath Syntax

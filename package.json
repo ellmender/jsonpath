@@ -1,17 +1,18 @@
 {
-  "name": "jsonpath",
-  "description": "Query JavaScript objects with JSONPath expressions. Robust / safe JSONPath engine for Node.js.",
-  "version": "1.3.0",
+  "name": "@ellmender/jsonpath",
+  "description": "Unofficial maintenance fork of https://github.com/dchester/jsonpath. Query JavaScript objects with JSONPath expressions.",
+  "version": "1.3.1",
   "author": "david@fmail.co.uk",
   "scripts": {
-    "prepublishOnly": "node lib/aesprim.js > generated/aesprim-browser.js",
+    "prepublishOnly": "npm run build",
     "test": "mocha -u tdd test && jshint lib",
-    "generate": "node bin/generate_parser.js > generated/parser.js"
+    "generate": "node bin/generate_parser.js > generated/parser.js",
+    "build": "node lib/aesprim.js > generated/aesprim-browser.js && grunt"
   },
   "dependencies": {
     "esprima": "1.2.5",
     "static-eval": "2.1.1",
-    "underscore": "1.13.6"
+    "underscore": "^1.13.9"
   },
   "browser": "./jsonpath.js",
   "alias": {
@@ -29,7 +30,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dchester/jsonpath"
+    "url": "https://github.com/ellmender/jsonpath"
   },
   "keywords": [
     "JSONPath",

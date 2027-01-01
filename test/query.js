@@ -30,6 +30,30 @@ suite('query', function() {
     ]);
   });
 
+  test('finds matches and their paths in deeply nested JSON', function() {
+    var data = { label: 'first', left: {}, right: [{ label: 'last' }] };
+    var branch = data.left;
+    var deepPath = ['$', 'left'];
+    for (var i = 0; i < 12000; i++) {
+      branch.next = [{}];
+      branch = branch.next[0];
+      deepPath.push('next', 0);
+    }
+    branch.label = 'deep';
+    deepPath.push('label');
+
+    assert.deepEqual(jp.query(data, '$..label'), ['first', 'deep', 'last']);
+    assert.deepEqual(jp.paths(data, '$..label', 2), [['$', 'label'], deepPath]);
+  });
+
+  test('distinguishes a shared object from a circular ancestor', function() {
+    var shared = { label: 'shared' };
+    var data = [shared, shared];
+    assert.deepEqual(jp.paths(data, '$..label'), [['$', 0, 'label'], ['$', 1, 'label']]);
+    shared.items = data;
+    assert.throws(function() { jp.query(data, '$..label'); }, RangeError);
+  });
+
   test('all authors via subscript descendant string literal', function() {
     var results = jp.nodes(data, "$..['author']");
     assert.deepEqual(results, [
