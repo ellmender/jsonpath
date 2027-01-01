@@ -1,8 +1,14 @@
 var Browserify = require('browserify');
 var bresolve = require('browser-resolve');
+var fs = require('fs');
+var path = require('path');
 patchResolve();
 
 module.exports = function (grunt) {
+    // The standalone files keep the upstream name and browser global.
+    var underscoreLicense = fs.readFileSync(path.join(path.dirname(require.resolve('underscore/package.json')), 'LICENSE'), 'utf8');
+    var banner = '/*! jsonpath <%= pkg.version %>\n' + underscoreLicense.trim() + '\n*/\n';
+
     grunt.initConfig({
         pkg: grunt.file.readJSON('package.json'),
         outputFolder: ".",
@@ -10,10 +16,10 @@ module.exports = function (grunt) {
         browserify: {
             main: {
                 src: ['index.js'],
-                dest: '<%= outputFolder %>/<%= pkg.name %>.js',
+                dest: '<%= outputFolder %>/jsonpath.js',
                 options: {
-                    browserifyOptions: { standalone: '<%= pkg.name %>' },
-                    banner: '/*! <%= pkg.name %> <%= pkg.version %> */\n',
+                    browserifyOptions: { standalone: 'jsonpath' },
+                    banner: banner,
                     alias: {
                         "jsonpath": "./index.js"
                     },
@@ -34,7 +40,6 @@ module.exports = function (grunt) {
                         'source-map',
                         'estraverse',
                         'escodegen',
-                        'underscore',
                         'reflect',
                         'JSONSelect',
                         './lib/aesprim.js'
@@ -54,11 +59,11 @@ module.exports = function (grunt) {
 
         uglify: {
             options: {
-                banner: '/*! <%= pkg.name %> <%= pkg.version %> */\n'
+                banner: banner
             },
             build: {
-                src: '<%= outputFolder %>/<%= pkg.name %>.js',
-                dest: '<%= outputFolder %>/<%= pkg.name %>.min.js'
+                src: '<%= outputFolder %>/jsonpath.js',
+                dest: '<%= outputFolder %>/jsonpath.min.js'
             }
         }
 
